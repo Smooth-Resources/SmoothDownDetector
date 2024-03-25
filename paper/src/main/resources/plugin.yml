@@ -1,0 +1,4 @@
+name: paper
+version: '${project.version}'
+main: net.smoothplugins.paper.Paper
+api-version: '1.16'
