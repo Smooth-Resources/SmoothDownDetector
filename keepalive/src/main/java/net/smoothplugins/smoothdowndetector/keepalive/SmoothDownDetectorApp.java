@@ -13,6 +13,7 @@ public class SmoothDownDetectorApp {
 
     public static void main(String[] args) {
         SpringApplication.run(SmoothDownDetectorApp.class, args);
+        System.out.println("SmoothDownDetector is running!");
     }
 
     public static YAMLFile getConfig() {
