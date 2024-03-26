@@ -2,6 +2,7 @@ package net.smoothplugins.smoothdowndetector.keepalive;
 
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.core.pterodactyl.PterodactylSender;
+import net.smoothplugins.smoothdowndetector.keepalive.discord.DiscordWebhookSender;
 import okhttp3.OkHttpClient;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -84,8 +85,10 @@ public class KeepaliveService {
                PterodactylSender.startServer(client, pterodactylPowerEndpointUrl,
                        serverNode.node("pterodactyl-server-id").getString(), pterodactylApiKey);
 
-
-           } catch (InterruptedException e) {
+               if (serverNode.node("send-webhook").getBoolean()) {
+                     DiscordWebhookSender.sendServerDownNotification(config, serverNode);
+               }
+           } catch (Exception e) {
                e.printStackTrace();
            }
         }).start();

@@ -2,6 +2,20 @@ pterodactyl:
   api-key: "API_KEY"
   power-endpoint-url: "https://panel.server.com/api/client/servers/%pteroServerId%/power"
 
+discord-webhook:
+  url: "https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN"
+  username: "SmoothDownDetector"
+  title: "Server Status"
+  color:
+    red: 255
+    green: 80
+    blue: 80
+  fields:
+    server:
+      name: "Server"
+      value: "%serverDisplayName%"
+  description: "Server is down (it will be back up in a few seconds)"
+
 servers:
   example-1:
     keepalive-server-id: "example-1"
