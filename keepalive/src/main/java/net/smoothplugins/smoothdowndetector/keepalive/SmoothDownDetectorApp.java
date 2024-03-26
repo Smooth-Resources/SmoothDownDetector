@@ -9,7 +9,7 @@ import org.springframework.context.event.EventListener;
 import java.nio.file.Path;
 
 @SpringBootApplication
-public class SmoothDownDetector {
+public class SmoothDownDetectorApp {
 
     private static YAMLFile config;
 
@@ -20,7 +20,7 @@ public class SmoothDownDetector {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(SmoothDownDetector.class, args);
+        SpringApplication.run(SmoothDownDetectorApp.class, args);
     }
 
     public static YAMLFile getConfig() {
