@@ -21,7 +21,7 @@ public class KeepaliveSender {
 
                     @Override
                     public void writeTo(@NotNull BufferedSink bufferedSink) throws IOException {
-                        bufferedSink.writeUtf8("{\"keepaliveServerId\":\"" + keepaliveServerId + "\"}");
+                        bufferedSink.writeUtf8(keepaliveServerId);
                     }
                 })
                 .build();

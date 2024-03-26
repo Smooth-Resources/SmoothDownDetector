@@ -1,5 +1,5 @@
 keepalive:
-  url: "https://keepalive.server.com:8080/"
+  url: "https://keepalive.server.com:8080/keepalive"
 
 pterodactyl:
   api-key: "API_KEY"

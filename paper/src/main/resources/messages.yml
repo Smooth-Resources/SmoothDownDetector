@@ -1,0 +1,8 @@
+global:
+  no-permission: "&c✘ You don't have permission."
+
+command:
+  smooth-down-detector:
+    usage: "&c✘ Usage: /sdd-p <reload>"
+    reload:
+      success: "&a✔ Configuration files reloaded."
