@@ -24,11 +24,11 @@ public final class SmoothDownDetector extends Plugin {
         getProxy().getPluginManager().registerCommand(this, new SmoothDownDetectorCommand("smoothdowndetector-bungeecord", "sdd-b"));
 
         OkHttpClient client = new OkHttpClient();
-        String keepaliveURL = config.get("keepalive", "url").getString();
-        String keepaliveServerId = config.get("keepalive", "server-id").getString();
         int keepaliveInterval = config.get("keepalive", "interval").getInt(2);
 
         getProxy().getScheduler().schedule(this, () -> {
+            String keepaliveURL = config.get("keepalive", "url").getString();
+            String keepaliveServerId = config.get("keepalive", "server-id").getString();
             KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
         }, 0, keepaliveInterval, TimeUnit.SECONDS);
     }

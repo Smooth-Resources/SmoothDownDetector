@@ -40,11 +40,11 @@ public class SmoothDownDetector {
         proxyServer.getCommandManager().register("smoothdowndetector-velocity", new SmoothDownDetectorCommand(), "sdd-v");
 
         OkHttpClient client = new OkHttpClient();
-        String keepaliveURL = config.get("keepalive", "url").getString();
-        String keepaliveServerId = config.get("keepalive", "server-id").getString();
         int keepaliveInterval = config.get("keepalive", "interval").getInt(2);
 
         proxyServer.getScheduler().buildTask(this, () -> {
+            String keepaliveURL = config.get("keepalive", "url").getString();
+            String keepaliveServerId = config.get("keepalive", "server-id").getString();
             KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
         }).repeat(Duration.ofSeconds(keepaliveInterval)).schedule();
     }
