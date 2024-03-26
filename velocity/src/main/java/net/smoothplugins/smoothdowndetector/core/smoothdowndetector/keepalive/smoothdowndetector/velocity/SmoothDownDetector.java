@@ -1,4 +1,4 @@
-package net.smoothplugins.smoothdowndetector.keepalive.smoothdowndetector.velocity;
+package net.smoothplugins.smoothdowndetector.core.smoothdowndetector.keepalive.smoothdowndetector.velocity;
 
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;

@@ -1,4 +1,4 @@
-package net.smoothplugins.smoothdowndetector.keepalive.bungeecord;
+package net.smoothplugins.smoothdowndetector.core.smoothdowndetector.keepalive.bungeecord;
 
 import net.md_5.bungee.api.plugin.Plugin;
 

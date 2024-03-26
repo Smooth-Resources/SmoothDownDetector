@@ -1,4 +1,4 @@
-package net.smoothplugins.smoothdowndetector.keepalive.smoothdowndetector.paper;
+package net.smoothplugins.smoothdowndetector.core.smoothdowndetector.keepalive.smoothdowndetector.paper;
 
 import org.bukkit.plugin.java.JavaPlugin;
 

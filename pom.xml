@@ -14,6 +14,7 @@
         <module>velocity</module>
         <module>bungeecord</module>
         <module>keepalive</module>
+        <module>core</module>
     </modules>
 
     <properties>

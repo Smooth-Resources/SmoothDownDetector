@@ -1,4 +1,4 @@
-package net.smoothplugins.smoothdowndetector.keepalive;
+package net.smoothplugins.smoothdowndetector.core.smoothdowndetector.keepalive;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
