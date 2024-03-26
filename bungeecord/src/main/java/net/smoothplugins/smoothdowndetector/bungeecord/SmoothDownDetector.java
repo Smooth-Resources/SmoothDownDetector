@@ -1,16 +1,43 @@
 package net.smoothplugins.smoothdowndetector.bungeecord;
 
 import net.md_5.bungee.api.plugin.Plugin;
+import net.smoothplugins.smoothdowndetector.bungeecord.command.SmoothDownDetectorCommand;
+import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
+import net.smoothplugins.smoothdowndetector.core.keepalive.KeepaliveSender;
+import okhttp3.OkHttpClient;
+
+import java.nio.file.Path;
+import java.util.concurrent.TimeUnit;
 
 public final class SmoothDownDetector extends Plugin {
+
+    private static YAMLFile config;
+    private static YAMLFile messages;
 
     @Override
     public void onEnable() {
         // Plugin startup logic
+        Path path = this.getDataFolder().toPath();
+        config = new YAMLFile(this, "config", ".yml", path);
+        messages = new YAMLFile(this, "messages", ".yml", path);
+
+        getProxy().getPluginManager().registerCommand(this, new SmoothDownDetectorCommand("smoothdowndetector-bungeecord", "sdd-b"));
+
+        OkHttpClient client = new OkHttpClient();
+        String keepaliveURL = config.get("keepalive", "url").getString();
+        String keepaliveServerId = config.get("keepalive", "server-id").getString();
+        int keepaliveInterval = config.get("keepalive", "interval").getInt(2);
+
+        getProxy().getScheduler().schedule(this, () -> {
+            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
+        }, 0, keepaliveInterval, TimeUnit.SECONDS);
     }
 
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
+    public static YAMLFile getConfigFile() {
+        return config;
+    }
+
+    public static YAMLFile getMessagesFile() {
+        return messages;
     }
 }

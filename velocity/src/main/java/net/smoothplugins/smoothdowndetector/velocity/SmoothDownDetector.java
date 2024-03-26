@@ -37,7 +37,7 @@ public class SmoothDownDetector {
         config = new YAMLFile(this, "config", ".yml", path);
         messages = new YAMLFile(this, "messages", ".yml", path);
 
-        proxyServer.getCommandManager().register("smooth-down-detector-velocity", new SmoothDownDetectorCommand(), "sdd-v");
+        proxyServer.getCommandManager().register("smoothdowndetector-velocity", new SmoothDownDetectorCommand(), "sdd-v");
 
         OkHttpClient client = new OkHttpClient();
         String keepaliveURL = config.get("keepalive", "url").getString();

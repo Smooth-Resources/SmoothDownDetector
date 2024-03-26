@@ -3,6 +3,6 @@ version: '${project.version}'
 main: net.smoothplugins.smoothdowndetector.paper.SmoothDownDetector
 api-version: '1.16'
 commands:
-  smooth-down-detector-paper:
+  smoothdowndetector-paper:
     aliases:
       - sdd-p

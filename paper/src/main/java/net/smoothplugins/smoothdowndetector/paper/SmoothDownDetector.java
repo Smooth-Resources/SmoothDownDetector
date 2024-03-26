@@ -21,7 +21,7 @@ public final class SmoothDownDetector extends JavaPlugin {
         config = new YAMLFile(this, "config", ".yml", path);
         messages = new YAMLFile(this, "messages", ".yml", path);
 
-        getCommand("smooth-down-detector-paper").setExecutor(new SmoothDownDetectorCommand());
+        getCommand("smoothdowndetector-paper").setExecutor(new SmoothDownDetectorCommand());
 
         OkHttpClient client = new OkHttpClient();
         String keepaliveURL = config.get("keepalive", "url").getString();
