@@ -1,6 +1,8 @@
 package net.smoothplugins.smoothdowndetector.bungeecord.command;
 
 import net.md_5.bungee.api.CommandSender;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
@@ -21,12 +23,12 @@ public class SmoothDownDetectorCommand extends Command implements TabExecutor {
         YAMLFile messages = SmoothDownDetector.getMessagesFile();
 
         if (!sender.hasPermission("smoothdowndetector.command")) {
-            sender.sendMessage(new TextComponent(messages.get("global", "no-permission").getString("Path not found (global, no-permission)")));
+            sender.sendMessage(getComponent(messages, "global", "no-permission"));
             return;
         }
 
         if (args.length == 0) {
-            sender.sendMessage(new TextComponent(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+            sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             return;
         }
 
@@ -34,15 +36,13 @@ public class SmoothDownDetectorCommand extends Command implements TabExecutor {
             case "reload" -> {
                 config.reload();
                 messages.reload();
-                sender.sendMessage(new TextComponent(messages.get("command", "smooth-down-detector", "reload", "success").getString("Path not found (command, smooth-down-detector, reload, success)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "reload", "success"));
             }
 
             default -> {
-                sender.sendMessage(new TextComponent(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             }
         }
-
-        return;
     }
 
     @Override
@@ -52,5 +52,11 @@ public class SmoothDownDetectorCommand extends Command implements TabExecutor {
         }
 
         return null;
+    }
+
+    private BaseComponent[] getComponent(YAMLFile messages, String... path) {
+        ComponentBuilder builder = new ComponentBuilder();
+        builder.append(messages.get(path).getString("Path not found (" + String.join(", ", path) + ")").replace("&", "§"));
+        return builder.create();
     }
 }

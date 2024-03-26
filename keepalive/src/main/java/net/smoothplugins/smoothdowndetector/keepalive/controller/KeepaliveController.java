@@ -1,6 +1,8 @@
 package net.smoothplugins.smoothdowndetector.keepalive.controller;
 
+import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.keepalive.KeepaliveService;
+import net.smoothplugins.smoothdowndetector.keepalive.SmoothDownDetectorApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,7 +19,12 @@ public class KeepaliveController {
     @PostMapping("/keepalive")
     @ResponseStatus(value = HttpStatus.OK)
     public void keepAlive(@RequestBody String keepaliveServerId) {
-        System.out.println("Received keepalive from server: " + keepaliveServerId);
+        YAMLFile config = SmoothDownDetectorApp.getConfig();
+
+        if (config.get("debug").getBoolean()) {
+            System.out.println("Received keepalive from server: " + keepaliveServerId);
+        }
+
         keepAliveService.keepalive(keepaliveServerId);
     }
 }

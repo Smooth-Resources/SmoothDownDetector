@@ -5,6 +5,7 @@ import net.smoothplugins.smoothdowndetector.bungeecord.command.SmoothDownDetecto
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.core.keepalive.KeepaliveSender;
 import okhttp3.OkHttpClient;
+import org.spongepowered.configurate.ConfigurateException;
 
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
@@ -24,6 +25,8 @@ public final class SmoothDownDetector extends Plugin {
         getProxy().getPluginManager().registerCommand(this, new SmoothDownDetectorCommand("smoothdowndetector-bungeecord", "sdd-b"));
 
         OkHttpClient client = new OkHttpClient();
+        System.out.println("OkHTTP Package: " + ConfigurateException.class);
+        System.out.println("OkHTTP Package: " + ConfigurateException.class.getPackageName());
         int keepaliveInterval = config.get("keepalive", "interval").getInt(2);
 
         getProxy().getScheduler().schedule(this, () -> {

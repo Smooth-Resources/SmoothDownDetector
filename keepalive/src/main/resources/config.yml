@@ -1,3 +1,5 @@
+debug: false
+
 keepalive:
   url: "https://keepalive.server.com:8080/keepalive"
 

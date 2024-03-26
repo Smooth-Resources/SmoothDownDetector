@@ -34,7 +34,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.2.4</version>
+                <version>3.5.2</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -42,6 +42,16 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
+                            <relocations>
+                                <relocation>
+                                    <pattern>org.spongepowered</pattern>
+                                    <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.org.spongepowered</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>ok.squareup.okhttp3</pattern>
+                                    <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.ok.squareup.okhttp3</shadedPattern>
+                                </relocation>
+                            </relocations>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <filters>
                                 <filter>
