@@ -1,3 +1,6 @@
+keepalive:
+  url: "https://keepalive.server.com:8080/"
+
 pterodactyl:
   api-key: "API_KEY"
   power-endpoint-url: "https://panel.server.com/api/client/servers/%pteroServerId%/power"
