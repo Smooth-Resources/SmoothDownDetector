@@ -3,6 +3,7 @@ package net.smoothplugins.smoothdowndetector.velocity.command;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.velocity.SmoothDownDetector;
 
@@ -19,12 +20,12 @@ public class SmoothDownDetectorCommand implements SimpleCommand {
         YAMLFile messages = SmoothDownDetector.getMessagesFile();
 
         if (!sender.hasPermission("smoothdowndetector.command")) {
-            sender.sendMessage(Component.text(messages.get("global", "no-permission").getString("Path not found (global, no-permission)")));
+            sender.sendMessage(getComponent(messages, "global", "no-permission"));
             return;
         }
 
         if (args.length == 0) {
-            sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+            sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             return;
         }
 
@@ -32,13 +33,15 @@ public class SmoothDownDetectorCommand implements SimpleCommand {
             case "reload" -> {
                 config.reload();
                 messages.reload();
-                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "reload", "success").getString("Path not found (command, smooth-down-detector, reload, success)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "reload", "success"));
             }
 
             default -> {
-                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             }
         }
+
+        return;
     }
 
     @Override
@@ -49,6 +52,10 @@ public class SmoothDownDetectorCommand implements SimpleCommand {
             return List.of("reload");
         }
 
-        return null;
+        return List.of();
+    }
+
+    private Component getComponent(YAMLFile messages, String... path) {
+        return LegacyComponentSerializer.legacyAmpersand().deserialize(messages.get(path).getString("Path not found (" + String.join(", ", path) + ")"));
     }
 }
