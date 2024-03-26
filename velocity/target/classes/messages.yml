@@ -3,6 +3,6 @@ global:
 
 command:
   smooth-down-detector:
-    usage: "&c✘ Usage: /sdd-p <reload>"
+    usage: "&c✘ Usage: /sdd-v <reload>"
     reload:
       success: "&a✔ Configuration files reloaded."
