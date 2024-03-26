@@ -1,0 +1,42 @@
+package net.smoothplugins.smoothdowndetector.core.keepalive;
+
+import okhttp3.*;
+import okio.BufferedSink;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.io.IOException;
+
+public class KeepaliveSender {
+
+    public static void sendKeepalive(OkHttpClient client, String url, String server) {
+        Request request = new Request.Builder()
+                .url(url)
+                .post(new RequestBody() {
+                    @Nullable
+                    @Override
+                    public MediaType contentType() {
+                        return MediaType.parse("application/json; charset=utf-8");
+                    }
+
+                    @Override
+                    public void writeTo(@NotNull BufferedSink bufferedSink) throws IOException {
+                        bufferedSink.writeUtf8("{\"server\":\"" + server + "\"}");
+                    }
+                })
+                .build();
+
+        client.newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                System.out.println("Failed to send keepalive to " + url);
+                e.printStackTrace();
+            }
+
+            @Override
+            public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                // Do nothing
+            }
+        });
+    }
+}
