@@ -1,8 +1,8 @@
-package net.smoothplugins.smoothdowndetector.core.smoothdowndetector.keepalive.bungeecord;
+package net.smoothplugins.smoothdowndetector.bungeecord;
 
 import net.md_5.bungee.api.plugin.Plugin;
 
-public final class Bungeecord extends Plugin {
+public final class SmoothDownDetector extends Plugin {
 
     @Override
     public void onEnable() {
