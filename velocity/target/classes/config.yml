@@ -1,0 +1,4 @@
+keepalive:
+  url: "https://keepalive.server.com:8080/keepalive"
+  server-id: "example-1"
+  interval: 5

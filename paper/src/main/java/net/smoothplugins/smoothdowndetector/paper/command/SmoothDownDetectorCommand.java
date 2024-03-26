@@ -1,5 +1,6 @@
 package net.smoothplugins.smoothdowndetector.paper.command;
 
+import net.kyori.adventure.text.Component;
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.paper.SmoothDownDetector;
 import org.bukkit.command.Command;
@@ -19,12 +20,12 @@ public class SmoothDownDetectorCommand implements CommandExecutor, TabCompleter 
         YAMLFile messages = SmoothDownDetector.getMessagesFile();
 
         if (!sender.hasPermission("smoothdowndetector.command")) {
-            sender.sendMessage(messages.get("global", "no-permission").getString("Path not found (global, no-permission)"));
+            sender.sendMessage(Component.text(messages.get("global", "no-permission").getString("Path not found (global, no-permission)")));
             return true;
         }
 
         if (args.length == 0) {
-            sender.sendMessage(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)"));
+            sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
             return true;
         }
 
@@ -32,11 +33,11 @@ public class SmoothDownDetectorCommand implements CommandExecutor, TabCompleter 
             case "reload" -> {
                 config.reload();
                 messages.reload();
-                sender.sendMessage(messages.get("command", "smooth-down-detector", "reload", "success").getString("Path not found (command, smooth-down-detector, reload, success)"));
+                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "reload", "success").getString("Path not found (command, smooth-down-detector, reload, success)")));
             }
 
             default -> {
-                sender.sendMessage(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)"));
+                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
             }
         }
 
