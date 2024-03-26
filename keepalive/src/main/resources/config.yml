@@ -1,0 +1,13 @@
+pterodactyl:
+  api-key: "API_KEY"
+  power-endpoint-url: "https://panel.server.com/api/client/servers/%pteroServerId%/power"
+
+servers:
+  example-1:
+    keepalive-server-id: "example-1"
+    pterodactyl-server-id: "5c169832"
+    webhook-display-name: "Example 1"
+    send-webhook: true
+    keepalive-timeout: 300
+    keepalive-restart-delay: 60
+

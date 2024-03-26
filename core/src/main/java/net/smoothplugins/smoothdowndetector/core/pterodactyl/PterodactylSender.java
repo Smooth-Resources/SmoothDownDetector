@@ -9,17 +9,17 @@ import java.io.IOException;
 
 public class PterodactylSender {
 
-    public static void killServer(OkHttpClient client, String url, String serverId, String apiKey) {
-        executeAction(client, url, serverId, apiKey, "kill");
+    public static void killServer(OkHttpClient client, String url, String pterodactylServerId, String apiKey) {
+        executeAction(client, url, pterodactylServerId, apiKey, "kill");
     }
 
-    public static void startServer(OkHttpClient client, String url, String serverId, String apiKey) {
-        executeAction(client, url, serverId, apiKey, "start");
+    public static void startServer(OkHttpClient client, String url, String pterodactylServerId, String apiKey) {
+        executeAction(client, url, pterodactylServerId, apiKey, "start");
     }
 
     private static void executeAction(OkHttpClient client, String url, String serverId, String apiKey, String action) {
         Request request = new Request.Builder()
-                .url(url.replace("%serverId%", serverId))
+                .url(url.replace("%pteroServerId%", serverId))
                 .header("Authorization", "Bearer " + apiKey)
                 .post(new RequestBody() {
                     @Nullable

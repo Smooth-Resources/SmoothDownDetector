@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class KeepaliveSender {
 
-    public static void sendKeepalive(OkHttpClient client, String url, String server) {
+    public static void sendKeepalive(OkHttpClient client, String url, String keepaliveServerId) {
         Request request = new Request.Builder()
                 .url(url)
                 .post(new RequestBody() {
@@ -21,7 +21,7 @@ public class KeepaliveSender {
 
                     @Override
                     public void writeTo(@NotNull BufferedSink bufferedSink) throws IOException {
-                        bufferedSink.writeUtf8("{\"server\":\"" + server + "\"}");
+                        bufferedSink.writeUtf8("{\"keepaliveServerId\":\"" + keepaliveServerId + "\"}");
                     }
                 })
                 .build();
