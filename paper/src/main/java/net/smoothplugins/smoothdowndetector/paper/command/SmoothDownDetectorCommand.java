@@ -1,6 +1,7 @@
 package net.smoothplugins.smoothdowndetector.paper.command;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.paper.SmoothDownDetector;
 import org.bukkit.command.Command;
@@ -20,12 +21,12 @@ public class SmoothDownDetectorCommand implements CommandExecutor, TabCompleter 
         YAMLFile messages = SmoothDownDetector.getMessagesFile();
 
         if (!sender.hasPermission("smoothdowndetector.command")) {
-            sender.sendMessage(Component.text(messages.get("global", "no-permission").getString("Path not found (global, no-permission)")));
+            sender.sendMessage(getComponent(messages, "global", "no-permission"));
             return true;
         }
 
         if (args.length == 0) {
-            sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+            sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             return true;
         }
 
@@ -33,11 +34,11 @@ public class SmoothDownDetectorCommand implements CommandExecutor, TabCompleter 
             case "reload" -> {
                 config.reload();
                 messages.reload();
-                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "reload", "success").getString("Path not found (command, smooth-down-detector, reload, success)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "reload", "success"));
             }
 
             default -> {
-                sender.sendMessage(Component.text(messages.get("command", "smooth-down-detector", "usage").getString("Path not found (command, smooth-down-detector, usage)")));
+                sender.sendMessage(getComponent(messages, "command", "smooth-down-detector", "usage"));
             }
         }
 
@@ -51,5 +52,9 @@ public class SmoothDownDetectorCommand implements CommandExecutor, TabCompleter 
         }
 
         return null;
+    }
+
+    private Component getComponent(YAMLFile messages, String... path) {
+        return LegacyComponentSerializer.legacyAmpersand().deserialize(messages.get(path).getString("Path not found (" + String.join(", ", path) + ")"));
     }
 }
