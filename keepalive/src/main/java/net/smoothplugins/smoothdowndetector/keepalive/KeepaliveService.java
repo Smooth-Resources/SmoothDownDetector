@@ -8,6 +8,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 
 @Service
@@ -17,17 +19,21 @@ public class KeepaliveService {
     private final OkHttpClient client = new OkHttpClient();
 
     public void keepalive(String keepaliveServerId) {
+        System.out.println("Validating keepalive from server: " + keepaliveServerId);
         YAMLFile config = SmoothDownDetectorApp.getConfig();
-        if (config.get("servers." + keepaliveServerId) == null) {
+        if (config.get("servers", keepaliveServerId).empty()) {
             System.out.println("Keepalive from unknown server: " + keepaliveServerId);
             return;
         }
 
+        System.out.println("Keepalive from known server: " + keepaliveServerId);
         lastKeepalive.put(keepaliveServerId, LocalDateTime.now());
     }
 
     @Scheduled(fixedDelay = 2000, initialDelay = 5000) // 2 seconds fixed rate, 5 seconds initial delay
     private void checkServers() {
+        System.out.println("Checking servers...");
+
         YAMLFile config = SmoothDownDetectorApp.getConfig();
         ConfigurationNode serversNode = config.getConfigurationNode().node("servers");
         serversNode.childrenMap().forEach((sectionId, serverNode) -> {
@@ -35,33 +41,53 @@ public class KeepaliveService {
             LocalDateTime lastKeepaliveTime = lastKeepalive.get(keepaliveServerId);
 
             if (lastKeepaliveTime == null) {
+                System.out.println("lastKeepaliveTime is null");
                 lastKeepalive.put(keepaliveServerId, LocalDateTime.now());
                 return;
             }
 
+            System.out.println("Checking server: " + keepaliveServerId + " with last keepalive: " + lastKeepaliveTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+
             int keepaliveTimeout = serverNode.node("keepalive-timeout").getInt();
             lastKeepaliveTime = lastKeepaliveTime.plusSeconds(keepaliveTimeout);
 
-            if (!lastKeepaliveTime.isBefore(LocalDateTime.now())) return;
+            System.out.println(ChronoUnit.SECONDS.between(LocalDateTime.now(), lastKeepaliveTime) + " seconds left");
 
+            if (!lastKeepaliveTime.isBefore(LocalDateTime.now())) {
+                System.out.println("Server is up");
+                return;
+            }
+
+            System.out.println("Server is down");
             int keepaliveRestartDelay = serverNode.node("keepalive-restart-delay").getInt();
             lastKeepaliveTime = lastKeepaliveTime.plusSeconds(keepaliveRestartDelay);
             lastKeepalive.put(keepaliveServerId, lastKeepaliveTime);
+            handleServerDown(serverNode);
         });
     }
 
     private void handleServerDown(ConfigurationNode serverNode) {
-        YAMLFile config = SmoothDownDetectorApp.getConfig();
+        new Thread(() -> {
+           try {
+               YAMLFile config = SmoothDownDetectorApp.getConfig();
 
-        String pterodactylApiKey = config.get("pterodactyl", "api-key").getString();
-        String pterodactylPowerEndpointUrl = config.get("pterodactyl", "power-endpoint-url").getString();
+               String pterodactylApiKey = config.get("pterodactyl", "api-key").getString();
+               String pterodactylPowerEndpointUrl = config.get("pterodactyl", "power-endpoint-url").getString();
 
-        PterodactylSender.killServer(client, pterodactylPowerEndpointUrl,
-                serverNode.node("pterodactyl-server-id").getString(), pterodactylApiKey);
+               System.out.println("Killing server");
+               PterodactylSender.killServer(client, pterodactylPowerEndpointUrl,
+                       serverNode.node("pterodactyl-server-id").getString(), pterodactylApiKey);
 
-        PterodactylSender.startServer(client, pterodactylPowerEndpointUrl,
-                serverNode.node("pterodactyl-server-id").getString(), pterodactylApiKey);
+                Thread.sleep(5000); // 5 seconds delay before starting the server again
 
-        // TODO: Send notification to Discord
+               System.out.println("Starting server");
+               PterodactylSender.startServer(client, pterodactylPowerEndpointUrl,
+                       serverNode.node("pterodactyl-server-id").getString(), pterodactylApiKey);
+
+
+           } catch (InterruptedException e) {
+               e.printStackTrace();
+           }
+        }).start();
     }
 }
