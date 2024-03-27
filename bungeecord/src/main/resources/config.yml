@@ -1,4 +1,4 @@
 keepalive:
-  url: "https://keepalive.server.com:8080/keepalive"
-  server-id: "example-1"
-  interval: 5
+  url: "https://keepalive.server.com:8080/keepalive" # The URL of the keepalive server.
+  server-id: "example-1" # This is the server id that will be sent to the keepalive server.
+  interval: 5 # Interval in seconds between eack alive message sent to the server
