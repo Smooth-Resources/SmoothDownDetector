@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
+import java.util.List;
 
 @Service
 public class KeepaliveService {
@@ -26,7 +27,12 @@ public class KeepaliveService {
             System.out.println("Validating keepalive from server: " + keepaliveServerId);
         }
 
-        if (config.get("servers", keepaliveServerId).empty()) {
+        List<String> keepaliveServerIds = config.get("servers").childrenMap().keySet()
+                .stream()
+                .map(section -> config.get("servers", section, "keepalive-server-id").getString())
+                .toList();
+
+        if (!keepaliveServerIds.contains(keepaliveServerId)) {
             if (config.get("debug").getBoolean()) {
                 System.out.println("Keepalive from UNKNOWN server: " + keepaliveServerId);
             }
