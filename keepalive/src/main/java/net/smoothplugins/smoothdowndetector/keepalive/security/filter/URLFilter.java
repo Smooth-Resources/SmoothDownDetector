@@ -21,7 +21,15 @@ public class URLFilter extends OncePerRequestFilter {
         YAMLFile config = SmoothDownDetectorApp.getConfig();
         String requiredURL = config.get("keepalive", "url").getString("url is undefined in config.yml");
 
+        if (config.get("debug").getBoolean()) {
+            System.out.println("Received request from URL: " + url);
+        }
+
         if (!url.startsWith(requiredURL)) {
+            if (config.get("debug").getBoolean()) {
+                System.out.println("Invalid URL (required " + requiredURL + ").");
+            }
+
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid URL (required " + requiredURL + ").");
             return;
         }
