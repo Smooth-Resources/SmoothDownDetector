@@ -6,10 +6,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
+import java.util.logging.Logger;
 
 public class KeepaliveSender {
 
-    public static void sendKeepalive(OkHttpClient client, String url, String keepaliveServerId) {
+    static boolean firstError = true;
+
+    public static void sendKeepalive(OkHttpClient client, String url, String keepaliveServerId, Logger logger) {
         Request request = new Request.Builder()
                 .url(url)
                 .post(new RequestBody() {
@@ -29,8 +32,12 @@ public class KeepaliveSender {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                System.out.println("Failed to send keepalive to " + url);
-                e.printStackTrace();
+                logger.severe(e.getMessage());
+
+                if (firstError) {
+                    e.printStackTrace();
+                    firstError = false;
+                }
             }
 
             @Override

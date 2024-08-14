@@ -32,7 +32,7 @@ public final class SmoothDownDetector extends Plugin {
         getProxy().getScheduler().schedule(this, () -> {
             String keepaliveURL = config.get("keepalive", "url").getString();
             String keepaliveServerId = config.get("keepalive", "server-id").getString();
-            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
+            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId, getLogger());
         }, 0, keepaliveInterval, TimeUnit.SECONDS);
     }
 

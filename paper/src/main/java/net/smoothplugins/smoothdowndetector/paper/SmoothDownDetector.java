@@ -29,7 +29,7 @@ public final class SmoothDownDetector extends JavaPlugin {
         int keepaliveInterval = config.get("keepalive", "interval").getInt(2);
 
         Bukkit.getScheduler().runTaskTimer(this, () -> {
-            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
+            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId, getLogger());
         }, 0, 20L * keepaliveInterval);
     }
 

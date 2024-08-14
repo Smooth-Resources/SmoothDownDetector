@@ -9,6 +9,7 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import net.smoothplugins.smoothdowndetector.core.config.YAMLFile;
 import net.smoothplugins.smoothdowndetector.core.keepalive.KeepaliveSender;
 import net.smoothplugins.smoothdowndetector.velocity.command.SmoothDownDetectorCommand;
+import net.smoothplugins.smoothdowndetector.velocity.log.WrappedLogger;
 import okhttp3.OkHttpClient;
 import org.slf4j.Logger;
 
@@ -45,7 +46,9 @@ public class SmoothDownDetector {
         proxyServer.getScheduler().buildTask(this, () -> {
             String keepaliveURL = config.get("keepalive", "url").getString();
             String keepaliveServerId = config.get("keepalive", "server-id").getString();
-            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId);
+
+            java.util.logging.Logger javaLogger = new WrappedLogger(logger);
+            KeepaliveSender.sendKeepalive(client, keepaliveURL, keepaliveServerId, javaLogger);
         }).repeat(Duration.ofSeconds(keepaliveInterval)).schedule();
     }
 
