@@ -42,7 +42,7 @@ public class KeepaliveSender {
 
             @Override
             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
-                // Do nothing
+                response.close(); // Close the response (to avoid resource leaks) and do nothing
             }
         });
     }
