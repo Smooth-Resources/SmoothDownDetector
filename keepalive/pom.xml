@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
-    <groupId>net.smoothplugins</groupId>
+    <groupId>com.smoothresources</groupId>
     <artifactId>SmoothDownDetector-Keepalive</artifactId>
     <version>1.0.2</version>
 
@@ -39,7 +39,7 @@
             <version>3.2.4</version>
         </dependency>
         <dependency>
-            <groupId>net.smoothplugins</groupId>
+            <groupId>com.smoothresources</groupId>
             <artifactId>SmoothDownDetector-Core</artifactId>
             <version>1.0.0</version>
         </dependency>

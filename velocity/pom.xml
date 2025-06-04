@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <parent>
-        <groupId>net.smoothplugins</groupId>
+        <groupId>com.smoothresources</groupId>
         <artifactId>SmoothDownDetector</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
@@ -57,11 +57,11 @@
                             <relocations>
                                 <relocation>
                                     <pattern>org.spongepowered</pattern>
-                                    <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.org.spongepowered</shadedPattern>
+                                    <shadedPattern>com.smoothresources.smoothdowndetector.core.libs.org.spongepowered</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>ok.squareup.okhttp3</pattern>
-                                    <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.ok.squareup.okhttp3</shadedPattern>
+                                    <shadedPattern>com.smoothresources.smoothdowndetector.core.libs.ok.squareup.okhttp3</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>
@@ -102,7 +102,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>net.smoothplugins</groupId>
+            <groupId>com.smoothresources</groupId>
             <artifactId>SmoothDownDetector-Core</artifactId>
             <version>1.0.0</version>
         </dependency>

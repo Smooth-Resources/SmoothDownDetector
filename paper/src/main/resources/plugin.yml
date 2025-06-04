@@ -1,6 +1,6 @@
 name: SmoothDownDetector
 version: '${project.version}'
-main: net.smoothplugins.smoothdowndetector.paper.SmoothDownDetector
+main: com.smoothresources.smoothdowndetector.paper.SmoothDownDetector
 api-version: '1.16'
 commands:
   smoothdowndetector-paper:

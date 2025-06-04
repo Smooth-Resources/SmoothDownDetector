@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <parent>
     <artifactId>SmoothDownDetector</artifactId>
-    <groupId>net.smoothplugins</groupId>
+    <groupId>com.smoothresources</groupId>
     <version>1.0-SNAPSHOT</version>
   </parent>
   <modelVersion>4.0.0</modelVersion>
@@ -49,11 +49,11 @@
               <relocations>
                 <relocation>
                   <pattern>org.spongepowered</pattern>
-                  <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.org.spongepowered</shadedPattern>
+                  <shadedPattern>com.smoothresources.smoothdowndetector.core.libs.org.spongepowered</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>ok.squareup.okhttp3</pattern>
-                  <shadedPattern>net.smoothplugins.smoothdowndetector.core.libs.ok.squareup.okhttp3</shadedPattern>
+                  <shadedPattern>com.smoothresources.smoothdowndetector.core.libs.ok.squareup.okhttp3</shadedPattern>
                 </relocation>
               </relocations>
               <filters>
@@ -87,7 +87,7 @@
     </dependency>
   </dependencies>
   <properties>
-    <java.version>11</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <java.version>11</java.version>
   </properties>
 </project>
