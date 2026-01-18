@@ -1,0 +1,19 @@
+{
+  "Group": "SmoothResources",
+  "Name": "SmoothDownDetector-Hytale",
+  "Version": "1.0.0",
+  "Description": "Restart server on crashes.",
+  "Authors": [
+    {
+      "Name": "VirtualTale",
+      "Email": "hola@virtualtale.net",
+      "Url": "https://virtualtale.net"
+    }
+  ],
+  "Website": "https://virtualtale.net",
+  "ServerVersion": "*",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "Main": "com.smoothresources.smoothdowndetector.hytale.SmoothDownDetector"
+}

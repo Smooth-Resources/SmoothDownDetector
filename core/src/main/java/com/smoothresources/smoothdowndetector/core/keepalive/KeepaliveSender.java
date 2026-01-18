@@ -12,7 +12,7 @@ public class KeepaliveSender {
 
     static boolean firstError = true;
 
-    public static void sendKeepalive(OkHttpClient client, String url, String keepaliveServerId, Logger logger) {
+    public static void sendKeepalive(OkHttpClient client, String url, String keepaliveServerId, @Nullable Logger logger) {
         Request request = new Request.Builder()
                 .url(url)
                 .post(new RequestBody() {
@@ -32,7 +32,11 @@ public class KeepaliveSender {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NotNull Call call, @NotNull IOException e) {
-                logger.severe(e.getMessage());
+                if (logger != null) {
+                    logger.severe(e.getMessage());
+                } else {
+                    System.err.println(e.getMessage());
+                }
 
                 if (firstError) {
                     e.printStackTrace();

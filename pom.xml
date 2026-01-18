@@ -15,6 +15,7 @@
         <module>bungeecord</module>
         <module>keepalive</module>
         <module>core</module>
+        <module>hytale</module>
     </modules>
 
     <properties>
